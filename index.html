@@ -238,7 +238,7 @@ header,main,footer{position:relative;z-index:1}
         <select id="f-cosel"><option value="" disabled selected data-t="coSel"></option><option>NWT</option><option>ETT</option><option>CTC</option><option>OTROS</option></select>
         <input id="f-coo" data-p="coOther" autocomplete="off" style="margin-top:10px;display:none">
       </div>
-      <div id="out-wrap" style="display:none"><label for="f-out" data-t="nameSel"></label><select id="f-out"></select></div>
+      <div id="out-wrap" style="display:none"><label for="f-outco" data-t="coSel"></label><select id="f-outco"></select><label for="f-out" data-t="nameSel" style="margin-top:14px"></label><select id="f-out"></select></div>
       <label for="f-name" id="lb-name" data-t="name"></label>
       <select id="f-nsel" style="display:none"></select>
       <div class="wheel-wrap" id="wh-name" style="display:none" aria-label="Nombre"></div>
@@ -418,9 +418,14 @@ function updForm(){
 }
 /* ---- Salida: lista de personas que están dentro ---- */
 let openNow=[];
-function fillOut(){const sel=$("#f-out"),cur=sel.value,l=openNow.filter(r=>r.tipo===tipo).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||"","es"));
- sel.innerHTML='<option value="" disabled selected>'+esc(t("nameSel"))+'</option>'+l.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.nombre)+" · "+esc((r.empresa||"").split(" · ")[0])+'</option>').join("");
- sel.value=l.some(r=>r.id===cur)?cur:""}
+function fillOut(){
+ const co=r=>tipo==="trabajador"?(r.empresa||"").split(" · ")[0].trim():(r.empresa||"").trim(),l=openNow.filter(r=>r.tipo===tipo),cs=[...new Set(l.map(co))].sort((a,b)=>a.localeCompare(b,"es")),sc=$("#f-outco"),sel=$("#f-out"),curC=sc.value,cur=sel.value;
+ sc.innerHTML='<option value="" disabled selected>'+esc(t("coSel"))+'</option>'+cs.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+ sc.value=cs.includes(curC)?curC:(cs.length===1?cs[0]:"");
+ const l2=sc.value?l.filter(r=>co(r)===sc.value).sort((a,b)=>(a.nombre||"").localeCompare(b.nombre||"","es")):[];
+ sel.innerHTML='<option value="" disabled selected>'+esc(t("nameSel"))+'</option>'+l2.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.nombre)+(tipo==="trabajador"&&(r.empresa||"").includes(" · ")?" · "+esc(r.empresa.split(" · ")[1]):"")+'</option>').join("");
+ sel.disabled=!sc.value;sel.value=l2.some(r=>r.id===cur)?cur:""}
+$("#f-outco").onchange=fillOut;
 onSnapshot(query(col,where("abierto","==",true)),s=>{openNow=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==="out")fillOut()},e=>console.warn("abiertos:",e));
 /* ---- Trabajadores fijos: desplegable de nombres ---- */
 let fijos={NWT:[],ETT:[],CTC:[]},fijosRaw=[],onFijos=null;
