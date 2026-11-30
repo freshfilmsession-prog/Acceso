@@ -167,9 +167,33 @@ body.rc-print #v-staff .panel>*:not(#rc){display:none!important}body.rc-print #r
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 @media print{body{background:#fff}header,footer,.filters,.noprint,.modal{display:none!important}#v-staff{color:#000}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Toque visual ===== */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}#cf{position:fixed;inset:0;z-index:70;pointer-events:none}
+header,main,footer{position:relative;z-index:1}
+.logo{animation:lg .9s cubic-bezier(.2,.8,.2,1) both}@keyframes lg{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.view.on{animation:vin .4s ease both}#v-staff.on{animation:none}@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.big{position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.big::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 160px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.6),transparent);opacity:0;transition:opacity .2s;pointer-events:none}
+.big:hover::after,.big:active::after{opacity:1}.big svg{animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-5px)}}
+.done{position:relative}.gr{font-size:24px;font-weight:800;color:var(--orange);margin-bottom:6px}
+.done.out .tick path,#v-warn .tick path{stroke-dasharray:24;stroke-dashoffset:24;animation:dr .5s .2s ease forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.ring{position:absolute;top:14px;right:14px;width:38px;height:38px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-dasharray:100.5;animation:rg 30s linear forwards}@keyframes rg{to{stroke-dashoffset:100.5}}
+.epi{animation:pop 1.6s ease-in-out infinite}@keyframes pop{50%{transform:scale(1.07)}}
+.av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:800 11px var(--f);font-style:normal;margin-inline-end:8px;vertical-align:middle}
+#v-staff.dk{color:#fff}#v-staff.dk .panel{background:#0B1830}#v-staff.dk .kpi,#v-staff.dk .card,#v-staff.dk .kx-bars,#v-staff.dk .tw,#v-staff.dk .seg{background:#16284B;color:#fff}
+#v-staff.dk td{color:#fff;border-color:#27406E}#v-staff.dk .link,#v-staff.dk .seg button{color:#fff!important}#v-staff.dk .seg button.on{background:var(--orange)}
+.rc-total>b{font-size:clamp(64px,12vw,96px)}.rcbox.rc-pulse{animation:rcbg 2.2s ease-in-out infinite}@keyframes rcbg{50%{background:#FFF1F1}}
+#idle{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 40%,#13346F,#0A1F44);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;padding:30px}
+#idle[hidden]{display:none}#idle .logo{font-size:56px}#idle p{font-size:clamp(22px,4vw,34px);font-weight:800;min-height:1.3em}
+.tap{background:var(--orange);padding:14px 28px;border-radius:40px;font-weight:800;font-size:18px;animation:pop 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.view.on,.logo,.big svg,.epi,.ring circle,.tap,.rcbox.rc-pulse{animation:none!important}.done.out .tick path,#v-warn .tick path{animation:none;stroke-dashoffset:0}}
+@media print{#bg,#cf,#idle{display:none!important}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas><canvas id="cf"></canvas>
 <header>
   <div class="logo">YUSEN <b>Logistics</b><small>BARCELONA</small></div>
   <div class="clock" id="clock"></div>
@@ -237,22 +261,22 @@ body.rc-print #v-staff .panel>*:not(#rc){display:none!important}body.rc-print #r
   </section>
   <!-- Salida registrada -->
   <section class="view" id="v-done">
-    <div class="done out"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <div class="done out"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/></svg><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
       <h1 data-t="dO" style="font-size:32px"></h1><p id="done-msg" style="font-size:24px;font-weight:800"></p>
       <button class="btn newb" data-t="newReg" style="max-width:320px"></button></div>
   </section>
   <!-- Visita: esperar al staff -->
   <section class="view" id="v-wait">
-    <div class="done"><div class="tick or"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></div>
+    <div class="done"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/></svg><div class="tick or"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></div>
       <span class="dt" data-t="dV"></span>
-      <h1 data-t="wTitle" style="font-size:32px"></h1><p data-t="wMsg"></p>
+      <p class="gr"></p><h1 data-t="wTitle" style="font-size:32px"></h1><p data-t="wMsg"></p>
       <button class="btn newb" data-t="newReg" style="max-width:320px"></button></div>
   </section>
   <!-- Trabajador: aviso EPI -->
   <section class="view" id="v-warn">
-    <div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
-      <h1 data-t="dW" style="font-size:32px"></h1>
-      <div class="warn"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#B34E00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><b data-t="wrAlert"></b><p data-t="wrMsg"></p></div>
+    <div class="done"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16"/></svg><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+      <p class="gr"></p><h1 data-t="dW" style="font-size:32px"></h1>
+      <div class="warn"><svg class="epi" viewBox="0 0 130 70" width="170" height="92" aria-hidden="true"><path d="M12 4h14l8 10 8-10h14v26l-5 3v33H17V33l-5-3z" fill="#F47B20"/><path d="M17 40h34M17 50h34" stroke="#fff" stroke-width="4"/><path d="M34 14v52" stroke="#B34E00" stroke-width="2"/><path d="M82 6h22v30l20 10v16H82z" fill="#0A1F44"/><path d="M82 58h42v8H82z" fill="#F47B20"/><path d="M82 16h22" stroke="#fff" stroke-width="3"/></svg><b data-t="wrAlert"></b><p data-t="wrMsg"></p></div>
       <button class="btn newb" data-t="newReg" style="max-width:320px"></button></div>
   </section>
   <!-- Staff -->
@@ -260,6 +284,7 @@ body.rc-print #v-staff .panel>*:not(#rc){display:none!important}body.rc-print #r
 </main>
 <footer>Yusen Logistics Barcelona · <button class="link" id="b-staff" style="margin:0">Staff</button></footer>
 
+<div id="idle" hidden><div class="logo">YUSEN <b>Logistics</b><small>BARCELONA</small></div><p id="idle-m"></p><span class="tap">Toca para registrarte · Touch to start</span></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,writeBatch,getDoc,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,query,where,onSnapshot,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -363,7 +388,7 @@ let lang="es",tipo="visita",mode="in",timer,unsubs=[];
 const t=k=>L[lang][k];
 
 const RTL=["ar","ur"],wheels={};
-function show(id){try{speechSynthesis.cancel()}catch(e){}$$(".view").forEach(v=>v.classList.toggle("on",v.id===id));clearTimeout(timer);
+function show(id){try{speechSynthesis.cancel()}catch(e){}bgOn=id!=="v-staff";$$(".view").forEach(v=>v.classList.toggle("on",v.id===id));clearTimeout(timer);
  document.documentElement.dir=(id==="v-lang"||id==="v-staff"||!RTL.includes(lang))?"ltr":"rtl";
  Object.values(wheels).forEach(w=>w.refresh())}
 function applyLang(){document.documentElement.lang=lang;$$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));fillNames();updForm()}
@@ -590,6 +615,22 @@ function signAndSave(save){
  });
 }
 
+/* ====== TOQUE VISUAL: fondo, confeti, saludo, reposo ====== */
+const bg=$("#bg"),bx=bg.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;let bgOn=true,NN=[];
+const bgSize=()=>{bg.width=innerWidth;bg.height=innerHeight;NN=Array.from({length:Math.round(innerWidth*innerHeight/26000)+18},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+function bgDraw(){bx.clearRect(0,0,bg.width,bg.height);NN.forEach(a=>{a.x=(a.x+a.vx+bg.width)%bg.width;a.y=(a.y+a.vy+bg.height)%bg.height;bx.fillStyle="rgba(244,123,32,.55)";bx.beginPath();bx.arc(a.x,a.y,2,0,7);bx.fill();NN.forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){bx.strokeStyle="rgba(255,255,255,"+(.13*(1-d/140))+")";bx.beginPath();bx.moveTo(a.x,a.y);bx.lineTo(b.x,b.y);bx.stroke()}})})}
+bgSize();bgDraw();addEventListener("resize",()=>{bgSize();bgDraw()});
+if(!still)(function lp(){if(bgOn&&!document.hidden)bgDraw();requestAnimationFrame(lp)})();
+document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".big");if(b){const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}});
+const cf=$("#cf"),cx=cf.getContext("2d");
+function confetti(){if(still)return;cf.width=innerWidth;cf.height=innerHeight;const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,c:["#F47B20","#fff","#13346F","#FFB074"][Math.random()*4|0],r:Math.random()*6}));let f=0;
+ (function st(){cx.clearRect(0,0,cf.width,cf.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});if(++f<110)requestAnimationFrame(st);else cx.clearRect(0,0,cf.width,cf.height)})()}
+const G={es:["Buenos días","Buenas tardes","Buenas noches"],ca:["Bon dia","Bona tarda","Bona nit"],en:["Good morning","Good afternoon","Good evening"],fr:["Bonjour","Bon après-midi","Bonsoir"],pt:["Bom dia","Boa tarde","Boa noite"],ro:["Bună dimineața","Bună ziua","Bună seara"],ja:["おはようございます","こんにちは","こんばんは"],ar:["صباح الخير","مساء الخير","مساء الخير"],ur:["صبح بخیر","سلام","شب بخیر"]};
+const greet=n=>{const h=new Date().getHours(),f=(n||"").trim().split(" ")[0].toLowerCase();$$(".gr").forEach(e=>e.textContent=G[lang][h<13?0:h<20?1:2]+(f?", "+f[0].toUpperCase()+f.slice(1):""))};
+const idle=$("#idle"),IM=["Chaleco y botas de seguridad obligatorios","Safety vest and boots are mandatory","Gilet et chaussures de sécurité obligatoires","Seguretat primer · Safety first"];let idT,idI=0,idR;
+function idleReset(){clearTimeout(idT);if(!idle.hidden){idle.hidden=true;clearInterval(idR)}
+ idT=setTimeout(()=>{if($("#v-staff").classList.contains("on"))return idleReset();reset();idle.hidden=false;const m=$("#idle-m");m.textContent=IM[0];idR=setInterval(()=>{idI=(idI+1)%IM.length;m.textContent=IM[idI]},4000)},120000)}
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,idleReset,true));idleReset();
 $("#go").onclick=async()=>{
  prime();
  const w=tipo==="trabajador",out=mode==="out",n=getName(),r=$("#f-re").value.trim(),h=$("#f-host").value.trim(),err=$("#err"),btn=$("#go"),oid=$("#f-out").value;
@@ -614,8 +655,8 @@ $("#go").onclick=async()=>{
    await wr(updateDoc(doc(db,COLECCION,oid),{salida:Timestamp.fromDate(now),abierto:false}));
   }
   if(out){const d=now.getDay(),msg=w&&d>=1&&d<=4?t("bye"):w&&d===5?t("bye5"):t("mO");$("#done-msg").textContent=msg;show("v-done");speak(msg)}
-  else if(!w){show("v-wait");speak(t("wTitle")+". "+t("wMsg"))}
-  else{show("v-warn");speak(t("dW")+". "+t("wrMsg"))}
+  else if(!w){greet(n);confetti();show("v-wait");speak(t("wTitle")+". "+t("wMsg"))}
+  else{greet(n);confetti();show("v-warn");speak(t("dW")+". "+t("wrMsg"))}
   timer=setTimeout(reset,30000);
  }catch(e){console.error(e);err.textContent=t("fail")}
  btn.disabled=false;
@@ -631,7 +672,7 @@ $("#b-staff").onclick=()=>{
 function staff(){
  const today=ymd(new Date());
  $("#v-staff").innerHTML=`<div class="panel">
- <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h1 style="font-size:28px">Panel de accesos</h1><button class="link noprint" id="sx" style="color:var(--navy)">Cerrar sesión</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h1 style="font-size:28px">Panel de accesos</h1><button class="link noprint" id="dk" style="color:var(--navy)">🌙 Modo oscuro</button><button class="link noprint" id="sx" style="color:var(--navy)">Cerrar sesión</button></div>
  <div class="seg noprint" style="max-width:640px;margin:14px 0 6px;grid-template-columns:repeat(3,1fr)"><button id="tab-a" class="on">Accesos</button><button id="tab-f">Trabajadores fijos</button><button id="tab-h">Horas por persona</button></div>
  <div id="nv-box" class="noprint" style="display:none"></div>
  <div id="pane-a">
@@ -688,6 +729,7 @@ function staff(){
   <div id="rc-body"></div>
  </div></div>
  </div>`;
+ $("#dk").onclick=()=>$("#v-staff").classList.toggle("dk");
  $("#sx").onclick=()=>{unsubs.forEach(u=>u());unsubs=[];onFijos=null;clearInterval(rcT);reset()};
  /* ---- Recuento de personal (emergencia) ---- */
  let rcT=null;
@@ -773,7 +815,7 @@ function staff(){
   <div class="rc-sheet"><div class="rc-sh"><h2>Hoja de recuento · Yusen Logistics Barcelona</h2><p>Impreso el ${new Date().toLocaleString("es-ES")} · ${total} personas registradas dentro (${found} ya localizadas)</p></div>
   <div class="rc-cols"><div><div class="rc-img"><img src="${LAYOUT}" alt="Plano del almacén">${ZONAS.map(z=>zoneMap(z,true)).join("")}</div></div>
   <div>${sheetTabs}${g.OTROS.length?ptab("OTROS","Sin zona asignada","#8A94A6",g.OTROS):""}${g.VISITAS.length?ptab("VISITAS","Sin zona asignada","#8A94A6",g.VISITAS):""}</div></div></div>`;
-  if(mb)mb.scrollTop=st;
+  if(mb){mb.scrollTop=st;mb.classList.toggle("rc-pulse",miss>0)}
  }
  /* ---- Pestañas ---- */
  const tabs=k=>["a","f","h"].forEach(x=>{$("#pane-"+x).style.display=x===k?"block":"none";$("#tab-"+x).classList.toggle("on",x===k)});
@@ -845,6 +887,8 @@ function staff(){
  const dd=ts=>ts?ts.toDate().toLocaleDateString("es-ES"):"";
  const okSig=s=>typeof s==="string"&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(s);
  const sig=r=>okSig(r.firma)?'<img class="sg-th" src="'+r.firma+'" alt="Firma" data-sig="'+esc(r.id)+'">':(r.conFirma?'<button class="abtn nv" data-sig="'+esc(r.id)+'">✍ Ver firma</button>':"—");
+ const av=n=>{const i=(n||"?").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase();let h=0;for(const c of n||"")h=(h*31+c.charCodeAt(0))%360;return '<i class="av" style="background:hsl('+h+',55%,42%)">'+esc(i)+'</i>'};
+ const cnt=(id,v)=>{const e=$("#"+id);if(!e)return;const f=+e.textContent||0;if(f===v||still){e.textContent=v;return}const t0=performance.now();(function st(ts){const p=Math.min(1,(ts-t0)/600);e.textContent=Math.round(f+(v-f)*p);if(p<1)requestAnimationFrame(st)})(t0)};
  const hostTag=r=>r.anfitrion?' <small>→ '+esc(r.anfitrion)+'</small>':"";
  const tag=x=>x==="visita"?'<span class="tag t-v">Visita</span>':'<span class="tag t-w">Trabajador</span>';
  const dur=r=>{if(!r.salida)return"";const m=Math.round((r.salida.toMillis()-r.entrada.toMillis())/60000);return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
@@ -872,14 +916,14 @@ function staff(){
   const ol=inside.filter(r=>r.fecha!==ymd(new Date())).length,cb=$("#cl-box");
   if(cb){cb.style.display=ol?"flex":"none";$("#cl-msg").textContent="⚠ "+ol+(ol===1?" entrada de un día anterior sigue abierta":" entradas de días anteriores siguen abiertas")}
   const a=[...inside].sort((x,y)=>x.entrada.toMillis()-y.entrada.toMillis());
-  $("#k1").textContent=a.length;drawKpi();$("#rc-n").textContent=a.length;drawRC();$("#k2").textContent=a.filter(r=>r.tipo==="visita").length;$("#k3").textContent=a.filter(r=>r.tipo==="trabajador").length;
-  $("#tb-in").innerHTML=a.map(r=>`<tr><td>${tag(r.tipo)}</td><td>${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${r.fecha!==ymd(new Date())?'<i class="rc-old">⚠ </i>':""}${dd(r.entrada)} ${hm(r.entrada)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn" data-out="${esc(r.id)}">Marcar salida</button></td></tr>`).join("")||'<tr><td colspan="7">Nadie dentro ahora.</td></tr>';
+  cnt("k1",a.length);drawKpi();cnt("rc-n",a.length);drawRC();cnt("k2",a.filter(r=>r.tipo==="visita").length);cnt("k3",a.filter(r=>r.tipo==="trabajador").length);
+  $("#tb-in").innerHTML=a.map(r=>`<tr><td>${tag(r.tipo)}</td><td>${av(r.nombre)}${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${r.fecha!==ymd(new Date())?'<i class="rc-old">⚠ </i>':""}${dd(r.entrada)} ${hm(r.entrada)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn" data-out="${esc(r.id)}">Marcar salida</button></td></tr>`).join("")||'<tr><td colspan="7">Nadie dentro ahora.</td></tr>';
  }
  function drawRep(){
   const ft=$("#ft").value,fs=$("#fs").value;
   const a=rows.filter(r=>(!ft||r.tipo===ft)&&(!fs||(fs==="in")===r.abierto)).sort((x,y)=>y.entrada.toMillis()-x.entrada.toMillis());
-  $("#k4").textContent=a.length;
-  $("#tb-rep").innerHTML=a.map(r=>`<tr><td>${esc(r.fecha)}</td><td>${tag(r.tipo)}</td><td>${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${hm(r.entrada)}</td><td>${r.abierto?'<span class="in">Dentro</span>':hm(r.salida)}${r.editado?' <span class="ed" title="Editado manualmente">✎</span>':''}</td><td>${dur(r)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn nv" data-edit="${esc(r.id)}">Editar</button></td></tr>`).join("")||'<tr><td colspan="10">Sin registros para este filtro.</td></tr>';
+  cnt("k4",a.length);
+  $("#tb-rep").innerHTML=a.map(r=>`<tr><td>${esc(r.fecha)}</td><td>${tag(r.tipo)}</td><td>${av(r.nombre)}${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${hm(r.entrada)}</td><td>${r.abierto?'<span class="in">Dentro</span>':hm(r.salida)}${r.editado?' <span class="ed" title="Editado manualmente">✎</span>':''}</td><td>${dur(r)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn nv" data-edit="${esc(r.id)}">Editar</button></td></tr>`).join("")||'<tr><td colspan="10">Sin registros para este filtro.</td></tr>';
   drawRep.cur=a;drawKpi();
  }
  function sub(){
