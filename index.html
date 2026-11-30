@@ -190,6 +190,13 @@ header,main,footer{position:relative;z-index:1}
 .tap{background:var(--orange);padding:14px 28px;border-radius:40px;font-weight:800;font-size:18px;animation:pop 1.8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.view.on,.logo,.big svg,.epi,.ring circle,.tap,.rcbox.rc-pulse{animation:none!important}.done.out .tick path,#v-warn .tick path{animation:none;stroke-dashoffset:0}}
 @media print{#bg,#cf,#idle{display:none!important}}
+
+.fin{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}#fin-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fchip{background:#fff;border:2px solid #D5DCE8;color:var(--navy);border-radius:30px;padding:8px 14px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.fchip b{background:#EEF2F8;border-radius:20px;padding:1px 8px;margin-inline-start:4px;font-size:12px}.fchip.on{background:var(--navy);border-color:var(--navy);color:#fff}.fchip.on b{background:var(--orange);color:#fff}
+.fsep{width:2px;height:24px;background:#D5DCE8}#fin-q{width:auto;flex:1;min-width:200px;max-width:320px;padding:9px 14px}
+.grp td{background:#EEF2F8;font-weight:800;color:var(--navy);font-size:13px;letter-spacing:.5px;text-transform:uppercase}.grp span{background:var(--orange);color:#fff;border-radius:20px;padding:1px 9px;margin-inline-start:6px}
+#v-staff.dk .fchip{background:#16284B;color:#fff;border-color:#27406E}#v-staff.dk .fchip.on{background:var(--orange);border-color:var(--orange)}#v-staff.dk .grp td{background:#0B1830;color:#fff}
 </style>
 </head>
 <body>
@@ -679,7 +686,8 @@ function staff(){
  <div class="kpis"><div class="kpi g"><b id="k1">0</b><span>Dentro ahora</span></div><div class="kpi o"><b id="k2">0</b><span>Visitas dentro</span></div><div class="kpi"><b id="k3">0</b><span>Trabajadores dentro</span></div><div class="kpi"><b id="k4">0</b><span>Entradas del periodo</span></div></div>
  <div id="kpi-x"></div>
  <div id="cl-box" class="noprint late" style="display:none;align-items:center;gap:10px;flex-wrap:wrap"><span id="cl-msg"></span><input type="time" id="cl-t" value="18:00" style="width:auto;padding:8px"><button class="abtn" id="cl-go">Cerrar con esa hora</button></div>
- <div class="h2">Dentro ahora</div><div class="tw"><table><thead><tr><th>Tipo</th><th>Nombre</th><th>Empresa</th><th>Motivo</th><th>Entrada</th><th>Firma</th><th class="noprint">Acción</th></tr></thead><tbody id="tb-in"></tbody></table></div>
+ <div class="h2">Dentro ahora</div>
+ <div class="noprint fin"><div id="fin-chips"></div><input id="fin-q" type="search" placeholder="Buscar nombre o empresa…" autocomplete="off"></div><div class="tw"><table><thead><tr><th>Tipo</th><th>Nombre</th><th>Empresa</th><th>Motivo</th><th>Entrada</th><th>Firma</th><th class="noprint">Acción</th></tr></thead><tbody id="tb-in"></tbody></table></div>
  <div class="h2">Informe</div>
  <div class="filters"><div><label>Desde</label><input type="date" id="f1" value="${today}"></div><div><label>Hasta</label><input type="date" id="f2" value="${today}"></div>
  <div><label>Tipo</label><select id="ft"><option value="">Todos</option><option value="visita">Visitas</option><option value="trabajador">Trabajadores</option></select></div>
@@ -912,12 +920,25 @@ function staff(){
   <div class="kx-cols"><div><div class="h2">Horas por empresa</div><div class="tw"><table><tbody>${hrs}</tbody></table></div></div>
   <div><div class="h2">Entradas por hora</div><div class="kx-bars">${hs.map((n,h)=>`<div class="kx-b" title="${p2(h)}:00 · ${n}"><i style="height:${n/mx*100}%"></i><span>${h%3?"":h}</span></div>`).join("")}</div></div></div>`;
  }
+ let fIn={t:"",e:"",q:""};
+ const empOf=r=>{let e=(r.empresa||"").split(" · ")[0].trim().toUpperCase();if(e==="CTT")e="CTC";return["NWT","ETT","CTC"].includes(e)?e:"OTROS"};
+ $("#fin-chips").onclick=e=>{const b=e.target.closest("[data-fk]");if(!b)return;const v=b.dataset.fv;if(b.dataset.fk==="t"){fIn.t=v;fIn.e=""}else{fIn.e=fIn.e===v?"":v;fIn.t=fIn.e?"trabajador":""}drawIn()};
+ $("#fin-q").oninput=e=>{fIn.q=e.target.value;drawIn()};
  function drawIn(){
   const ol=inside.filter(r=>r.fecha!==ymd(new Date())).length,cb=$("#cl-box");
   if(cb){cb.style.display=ol?"flex":"none";$("#cl-msg").textContent="⚠ "+ol+(ol===1?" entrada de un día anterior sigue abierta":" entradas de días anteriores siguen abiertas")}
   const a=[...inside].sort((x,y)=>x.entrada.toMillis()-y.entrada.toMillis());
   cnt("k1",a.length);drawKpi();cnt("rc-n",a.length);drawRC();cnt("k2",a.filter(r=>r.tipo==="visita").length);cnt("k3",a.filter(r=>r.tipo==="trabajador").length);
-  $("#tb-in").innerHTML=a.map(r=>`<tr><td>${tag(r.tipo)}</td><td>${av(r.nombre)}${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${r.fecha!==ymd(new Date())?'<i class="rc-old">⚠ </i>':""}${dd(r.entrada)} ${hm(r.entrada)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn" data-out="${esc(r.id)}">Marcar salida</button></td></tr>`).join("")||'<tr><td colspan="7">Nadie dentro ahora.</td></tr>';
+  const V=a.filter(r=>r.tipo==="visita"),W=a.filter(r=>r.tipo==="trabajador"),q=norm(fIn.q),EM=["NWT","ETT","CTC","OTROS"];
+  const chip=(k,v,l,n,on)=>'<button class="fchip'+(on?' on':'')+'" data-fk="'+k+'" data-fv="'+v+'">'+esc(l)+' <b>'+n+'</b></button>';
+  $("#fin-chips").innerHTML=chip("t","","Todos",a.length,!fIn.t&&!fIn.e)+chip("t","visita","Visitas",V.length,fIn.t==="visita")+chip("t","trabajador","Trabajadores",W.length,fIn.t==="trabajador"&&!fIn.e)+'<span class="fsep"></span>'+EM.map(e=>chip("e",e,e,W.filter(r=>empOf(r)===e).length,fIn.e===e)).join("");
+  const hit=r=>!q||norm((r.nombre||"")+" "+(r.empresa||"")).includes(q),grp=(t,n)=>'<tr class="grp"><td colspan="7">'+esc(t)+' <span>'+n+'</span></td></tr>';
+  const row=r=>`<tr><td>${tag(r.tipo)}</td><td>${av(r.nombre)}${esc(r.nombre)}</td><td>${esc(r.empresa)}</td><td>${esc(r.motivo)}${hostTag(r)}</td><td>${r.fecha!==ymd(new Date())?'<i class="rc-old">⚠ </i>':""}${dd(r.entrada)} ${hm(r.entrada)}</td><td>${sig(r)}</td><td class="noprint"><button class="abtn" data-out="${esc(r.id)}">Marcar salida</button></td></tr>`;
+  let h="";const vs=fIn.t==="trabajador"||fIn.e?[]:V.filter(hit);
+  if(vs.length)h+=grp("Visitas",vs.length)+vs.map(row).join("");
+  if(fIn.t!=="visita"){const ws=W.filter(r=>(!fIn.e||empOf(r)===fIn.e)&&hit(r)).sort((x,y)=>EM.indexOf(empOf(x))-EM.indexOf(empOf(y))||(x.nombre||"").localeCompare(y.nombre||"","es"));
+   EM.forEach(e=>{const g=ws.filter(r=>empOf(r)===e);if(g.length)h+=grp("Trabajadores · "+e,g.length)+g.map(row).join("")})}
+  $("#tb-in").innerHTML=h||'<tr><td colspan="7">'+(a.length?"Nadie con estos filtros.":"Nadie dentro ahora.")+'</td></tr>';
  }
  function drawRep(){
   const ft=$("#ft").value,fs=$("#fs").value;
