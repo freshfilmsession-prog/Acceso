@@ -530,7 +530,7 @@ function fillNames(){
 }
 function updName(){
  const on=listActive()&&mode==="in",other=on&&$("#f-nsel").value==="__other";
- $("#wh-name").style.display=on?"block":"none";if(on)wheels.name.refresh();
+ $("#f-nsel").style.display=on?"block":"none";$("#wh-name").style.display="none";
  $("#f-name").style.display=mode==="out"?"none":((!on||other)?"block":"none");
  $("#f-name").style.marginTop=on?"10px":"0";
 }
