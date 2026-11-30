@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yusen Logistics · Registro de acceso</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Noto+Sans+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--navy:#0A1F44;--navy2:#13346F;--orange:#F47B20;--white:#fff;--soft:#EEF2F8;--line:#D5DDEA;--ok:#1F9D63;--f:Archivo,"Noto Sans Arabic",system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
@@ -198,21 +198,113 @@ header,main,footer{position:relative;z-index:1}
 .grp td{background:#EEF2F8;font-weight:800;color:var(--navy);font-size:13px;letter-spacing:.5px;text-transform:uppercase}.grp span{background:var(--orange);color:#fff;border-radius:20px;padding:1px 9px;margin-inline-start:6px}
 #v-staff.dk .fchip{background:#16284B;color:#fff;border-color:#27406E}#v-staff.dk .fchip.on{background:var(--orange);border-color:var(--orange)}#v-staff.dk .grp td{background:#0B1830;color:#fff}
 </style>
+<style id="skin">
+/* ===== Piel nueva: señalética de almacén ===== */
+:root{--navy:#0B1E3F;--navy2:#1B3A73;--orange:#FF6B00;--oi:#B84700;--white:#F4F5F7;--soft:#E6E9EE;--line:#C9CFD9;--ok:#13875A;--haz:repeating-linear-gradient(-45deg,#FFC400 0 14px,#0B1E3F 14px 28px)}
+#bg{display:none}
+h1{font-stretch:118%;letter-spacing:-.015em;line-height:1}
+header{padding:18px clamp(18px,4vw,40px);border-bottom:1px solid rgba(255,255,255,.16)}
+.logo{font-stretch:125%;font-weight:900;font-size:24px;letter-spacing:-.01em;line-height:1;animation:none}
+.logo b{color:inherit;font-weight:400}
+.logo small{font-stretch:100%;font-size:12px;letter-spacing:0;font-weight:600;opacity:.6;margin-top:6px}
+.clock{font-variant-numeric:tabular-nums;font-size:14px}
+footer{display:flex;justify-content:space-between;padding:14px clamp(18px,4vw,40px);text-align:start;opacity:.7}
+.view.on{animation-duration:.25s}
+/* Idioma */
+#v-lang{max-width:1100px}
+#v-lang.on{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,6vw,72px);align-items:center}
+#v-lang h1{font-size:clamp(38px,8.2vw,76px);font-stretch:125%;font-weight:900;line-height:.92;letter-spacing:-.03em;margin:0 0 24px}
+.walls{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:clamp(18px,2.6vw,26px);font-weight:600;color:rgba(244,245,247,.58)}
+#v-lang .sub{font-size:14px;margin-bottom:10px;opacity:.6}
+#v-lang .gob .btn{margin-top:18px}
+.wheel-wrap.lt{max-width:none;margin:0}
+.wh-band{border-radius:0;background:rgba(255,107,0,.12);border:0;border-block:2px solid var(--orange);box-shadow:none}
+.wh-scroll{border-radius:0}
+@media(max-width:860px){#v-lang.on{grid-template-columns:1fr}}
+/* Tipo */
+.grid{gap:16px}
+.big{border-radius:4px;padding:26px;min-height:clamp(150px,38vh,340px);align-items:flex-start;justify-content:flex-start;text-align:start;gap:0;box-shadow:none;font-size:clamp(26px,4.4vw,40px);font-stretch:118%;font-weight:900;letter-spacing:-.01em;line-height:1;transition:background .15s}
+.big:hover{transform:none}.big:active{transform:translateY(1px)}.big::after{display:none}
+.big svg{width:56px;height:56px;animation:none;stroke-width:1.6}
+.big span{margin-top:auto}
+.big small{display:block;font-stretch:100%;font-size:15px;font-weight:600;opacity:.8;letter-spacing:0;margin-top:10px}
+.big.or{background:var(--orange);color:var(--navy)}.big.or:hover{background:#FF8533}.big:not(.or):hover{background:#fff}
+/* Formularios */
+.card{position:relative;overflow:hidden;border-radius:8px;padding:clamp(22px,4vw,36px);padding-inline-start:clamp(30px,4.5vw,44px)}
+.card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:8px;background:var(--orange)}
+.card h1{font-stretch:112%}
+label{font-size:13px;font-weight:700;color:#3A4A66;margin:18px 0 6px}
+input,select,textarea{border:2px solid var(--navy);border-radius:6px;padding:15px 14px}
+input:focus,select:focus,textarea:focus{border-color:var(--orange)}
+.seg{background:none;border:2px solid var(--navy);border-radius:6px;padding:0;overflow:hidden}
+.seg button{border-radius:0;padding:14px}
+.seg button.on.out{background:var(--orange);color:var(--navy)}
+.btn{border-radius:6px;background:var(--orange);color:var(--navy);font-weight:900;padding:18px;transition:background .15s}
+.btn:hover:not(:disabled){background:#FF8533}
+.btn.gr{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.err{color:#C4162A;font-weight:700}
+.dt{background:none;border:2px solid var(--oi);color:var(--oi);border-radius:3px;padding:5px 11px;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.sg-box{border-radius:6px;border-color:var(--navy)}
+/* Confirmaciones: sellos */
+.done{border-radius:8px;padding:clamp(28px,5vw,52px)}
+.done .dt{transform:rotate(-2deg)}
+.done .tick{width:96px;height:96px;border-radius:8px;background:none;border:6px solid var(--ok);transform:rotate(-7deg);animation:stamp .45s cubic-bezier(.2,1.3,.4,1) both}
+.done .tick svg{stroke:var(--ok)}
+.done.out .tick,.done .tick.or{border-color:var(--oi)}.done.out .tick svg,.done .tick.or svg{stroke:var(--oi)}
+@keyframes stamp{from{opacity:0;transform:rotate(-7deg) scale(1.7)}60%{opacity:1}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+.gr{font-size:clamp(30px,6vw,52px);font-stretch:118%;font-weight:900;color:var(--navy);letter-spacing:-.015em;line-height:1;margin:6px 0 10px}
+.done h1{font-size:24px!important;font-stretch:100%;font-weight:700;letter-spacing:0}
+#v-done h1{font-size:clamp(30px,6vw,48px)!important;font-stretch:118%;font-weight:900;letter-spacing:-.015em}
+.ring circle{stroke:var(--oi)}
+.warn{background:#FFF8E1;border:3px solid var(--navy);border-radius:6px;padding:0 18px 18px;overflow:hidden}
+.warn::before{content:"";display:block;height:18px;margin:0 -18px 16px;background:var(--haz)}
+.warn b{color:var(--navy);letter-spacing:.02em;font-size:22px;font-stretch:118%}
+/* Reposo */
+#idle{background:var(--navy);gap:28px}
+#idle::before,#idle::after{content:"";position:absolute;left:0;right:0;height:26px;background:var(--haz)}
+#idle::before{top:0}#idle::after{bottom:0}
+#idle .logo{font-size:clamp(40px,9vw,88px)}
+#idle p{font-stretch:112%;font-weight:800}
+.tap{background:var(--orange);color:var(--navy);border-radius:6px;padding:16px 28px}
+/* Staff */
+.panel{background:var(--soft);border-radius:8px;padding:clamp(16px,3vw,28px)}
+.kpi{border-radius:4px;border-left:0;border-top:4px solid var(--navy);padding:14px 16px}
+.kpi b{font-size:34px;font-stretch:112%;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{font-size:13px;opacity:.75}
+.h2{font-size:18px;font-stretch:112%;margin:26px 0 10px}
+.tw{border-radius:6px;border:1px solid var(--line)}
+table{font-variant-numeric:tabular-nums}
+th{font-size:12px;padding:12px}
+td{border-bottom-color:#E1E5EC}
+tbody tr:hover td{background:#F5F7FA}
+.tag{border-radius:3px}.t-v{background:#FFE0C7;color:#8F3700}
+.ed{color:var(--oi)}
+.abtn{border-radius:5px;color:var(--navy)}.abtn.nv{color:#fff}
+.filters button{border-radius:6px}.filters button[style*="orange"]{color:var(--navy)}
+.fchip{border-radius:4px}.fchip b{border-radius:3px}.fchip.on b{color:var(--navy)}
+.grp td{text-transform:none;letter-spacing:0}.grp span{border-radius:3px;color:var(--navy)}
+.rc-dh{text-transform:none;letter-spacing:0}
+.rc-open{border-radius:6px;box-shadow:none}
+.rc-big{background:#D7263D;border-radius:8px}
+.rc-card{border-radius:6px}
+.modal{background:rgba(11,30,63,.82)}.mbox{border-radius:8px}
+#v-staff.dk label{color:#C9D3E6}#v-staff.dk .seg{border-color:#27406E}#v-staff.dk .tw{border-color:#27406E}#v-staff.dk th{background:#0B1830}
+#v-staff.dk .btn.gr{color:#fff;box-shadow:inset 0 0 0 2px #27406E}
+@media(prefers-reduced-motion:reduce){.done .tick{animation:none!important}}
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas><canvas id="cf"></canvas>
 <header>
-  <div class="logo">YUSEN <b>Logistics</b><small>BARCELONA</small></div>
+  <div class="logo">YUSEN <b>Logistics</b><small>Barcelona</small></div>
   <div class="clock" id="clock"></div>
 </header>
 <main>
   <!-- Idioma -->
   <section class="view on" id="v-lang">
-    <h1>Bienvenido · Benvingut · Welcome · Bienvenue · Bem-vindo · Bun venit · ようこそ · مرحباً · خوش آمدید</h1>
-    <p class="sub">Idioma · Idioma · Language · Langue · Idioma · Limbă · 言語 · اللغة · زبان</p>
-    <div class="wheel-wrap lt" id="wh-lang" aria-label="Idioma"></div>
-    <div style="max-width:420px;margin:0 auto"><button class="btn" id="lang-go"></button></div>
-  </section>
+  <div class="hero"><h1>Bienvenido</h1><p class="walls"><span lang="ca">Benvingut</span><span lang="en">Welcome</span><span lang="fr">Bienvenue</span><span lang="pt">Bem-vindo</span><span lang="ro">Bun venit</span><span lang="ja">ようこそ</span><span lang="ar" dir="rtl">مرحباً</span><span lang="ur" dir="rtl">خوش آمدید</span></p></div>
+  <div class="pick"><p class="sub">Idioma / Language / Langue / 言語 / اللغة</p><div class="wheel-wrap lt" id="wh-lang" aria-label="Idioma"></div><div class="gob"><button class="btn" id="lang-go"></button></div></div>
+</section>
   <!-- Tipo -->
   <section class="view" id="v-type">
     <h1 data-t="pick"></h1><p class="sub" data-t="pickSub"></p>
@@ -291,7 +383,7 @@ header,main,footer{position:relative;z-index:1}
 </main>
 <footer>Yusen Logistics Barcelona · <button class="link" id="b-staff" style="margin:0">Staff</button></footer>
 
-<div id="idle" hidden><div class="logo">YUSEN <b>Logistics</b><small>BARCELONA</small></div><p id="idle-m"></p><span class="tap">Toca para registrarte · Touch to start</span></div>
+<div id="idle" hidden><div class="logo">YUSEN <b>Logistics</b><small>Barcelona</small></div><p id="idle-m"></p><span class="tap">Toca para registrarte · Touch to start</span></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,writeBatch,getDoc,collection,addDoc,updateDoc,deleteDoc,doc,getDocs,query,where,onSnapshot,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -632,10 +724,10 @@ const bg=$("#bg"),bx=bg.getContext("2d"),still=matchMedia("(prefers-reduced-moti
 const bgSize=()=>{bg.width=innerWidth;bg.height=innerHeight;NN=Array.from({length:Math.round(innerWidth*innerHeight/26000)+18},()=>({x:Math.random()*bg.width,y:Math.random()*bg.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
 function bgDraw(){bx.clearRect(0,0,bg.width,bg.height);NN.forEach(a=>{a.x=(a.x+a.vx+bg.width)%bg.width;a.y=(a.y+a.vy+bg.height)%bg.height;bx.fillStyle="rgba(244,123,32,.55)";bx.beginPath();bx.arc(a.x,a.y,2,0,7);bx.fill();NN.forEach(b=>{const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){bx.strokeStyle="rgba(255,255,255,"+(.13*(1-d/140))+")";bx.beginPath();bx.moveTo(a.x,a.y);bx.lineTo(b.x,b.y);bx.stroke()}})})}
 bgSize();bgDraw();addEventListener("resize",()=>{bgSize();bgDraw()});
-if(!still)(function lp(){if(bgOn&&!document.hidden)bgDraw();requestAnimationFrame(lp)})();
+
 document.addEventListener("pointermove",e=>{const b=e.target.closest&&e.target.closest(".big");if(b){const r=b.getBoundingClientRect();b.style.setProperty("--mx",(e.clientX-r.left)+"px");b.style.setProperty("--my",(e.clientY-r.top)+"px")}});
 const cf=$("#cf"),cx=cf.getContext("2d");
-function confetti(){if(still)return;cf.width=innerWidth;cf.height=innerHeight;const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,c:["#F47B20","#fff","#13346F","#FFB074"][Math.random()*4|0],r:Math.random()*6}));let f=0;
+function confetti(){return;cf.width=innerWidth;cf.height=innerHeight;const P=Array.from({length:90},()=>({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:4+Math.random()*6,c:["#F47B20","#fff","#13346F","#FFB074"][Math.random()*4|0],r:Math.random()*6}));let f=0;
  (function st(){cx.clearRect(0,0,cf.width,cf.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});if(++f<110)requestAnimationFrame(st);else cx.clearRect(0,0,cf.width,cf.height)})()}
 const G={es:["Buenos días","Buenas tardes","Buenas noches"],ca:["Bon dia","Bona tarda","Bona nit"],en:["Good morning","Good afternoon","Good evening"],fr:["Bonjour","Bon après-midi","Bonsoir"],pt:["Bom dia","Boa tarde","Boa noite"],ro:["Bună dimineața","Bună ziua","Bună seara"],ja:["おはようございます","こんにちは","こんばんは"],ar:["صباح الخير","مساء الخير","مساء الخير"],ur:["صبح بخیر","سلام","شب بخیر"]};
 const greet=n=>{const h=new Date().getHours(),f=(n||"").trim().split(" ")[0].toLowerCase();$$(".gr").forEach(e=>e.textContent=G[lang][h<13?0:h<20?1:2]+(f?", "+f[0].toUpperCase()+f.slice(1):""))};
